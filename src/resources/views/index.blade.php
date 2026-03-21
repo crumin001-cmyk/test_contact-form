@@ -36,15 +36,15 @@
                     <th class="column-name">性別<span class="attention">※</span></th>
                     <td id="gender" class="table-cell">
                         <div class="radio-item">
-                            <input class="input-area gender-radio" type="radio" name="gender" value="男性" checked>
+                            <input class="input-area gender-radio" type="radio" name="gender" value="1" checked>
                             <label>男性</label>
                         </div>
                         <div class="radio-item">
-                            <input class="input-area gender-radio" type="radio" name="gender" value="女性">
+                            <input class="input-area gender-radio" type="radio" name="gender" value="2">
                             <label>女性</label>
                         </div>
                         <div class="radio-item">
-                            <input class="input-area gender-radio" type="radio" name="gender" value="その他">
+                            <input class="input-area gender-radio" type="radio" name="gender" value="3">
                             <label>その他</label>
                         </div></br>
                         <div class="error-message">
@@ -69,14 +69,14 @@
                     <th class="column-name">電話番号<span class="attention">※</span></th>
                     <td id="tel" class="table-cell">
                         <div id="tel-align">
-                            <input class="input-area tel-input" name="front-tel" value="{{old('front-tel')}}">
+                            <input class="input-area tel-input" name="front_tel" value="{{old('front_tel')}}">
                             <span class="tel-bou">-</span>
-                            <input class="input-area tel-input" name="middle-tel" value="{{old('middle-tel')}}">
+                            <input class="input-area tel-input" name="middle_tel" value="{{old('middle_tel')}}">
                             <span class="tel-bou">-</span>
-                            <input class="input-area tel-input" name="back-tel" value="{{old('back-tel')}}">
+                            <input class="input-area tel-input" name="back_tel" value="{{old('back_tel')}}">
                         </div>
                         <div class="error-message">
-                            @if($errors->has('front-tel') || $errors->has('middle-tel') || $errors->has('back-tel') )
+                            @if($errors->has('front_tel') || $errors->has('middle_tel') || $errors->has('back_tel') )
                             電話番号を入力してください
                             @endif
                         </div>
@@ -105,11 +105,11 @@
                         <div id="category">
                             <select class="input-area category-select" name="category_id" value="{{old('category_id')}}">
                                 <option selected disabled>選択してください</option>
-                                <option value="商品のお届けについて">1.商品のお届けについて</option>
-                                <option value="商品の交換について">2.商品の交換について</option>
-                                <option value="商品トラブル">3.商品トラブル</option>
-                                <option value="ショップへのお問い合わせ">4.ショップへのお問い合わせ</option>
-                                <option value="その他">5.その他</option>
+                                <option value="1">1.商品のお届けについて</option>
+                                <option value="2">2.商品の交換について</option>
+                                <option value="3">3.商品トラブル</option>
+                                <option value="4">4.ショップへのお問い合わせ</option>
+                                <option value="5">5.その他</option>
                             </select>
                         </div>
                         <div class="error-message">

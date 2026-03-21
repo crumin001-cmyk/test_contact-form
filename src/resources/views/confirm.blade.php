@@ -19,11 +19,15 @@
                 </td>
             </tr>
             <tr class="table-line">
-                <th class="column-name">性別</th>
-                <td class="table-cell">
-                    <input class="read-input" name="gender" value="{{$contact['gender']}}" readonly>
-                </td>
-            </tr>
+    <th class="column-name">性別</th>
+    <td class="table-cell">
+        <input class="read-input" type="text"
+               value="{{ $contact['gender'] == 1 ? '男性' : ($contact['gender'] == 2 ? '女性' : 'その他') }}"
+               readonly>
+        <input type="hidden" name="gender" value="{{ $contact['gender'] }}">
+    </td>
+</tr>
+
             <tr class="table-line">
                 <th class="column-name">メールアドレス</th>
                 <td class="table-cell">
@@ -33,9 +37,13 @@
             <tr class="table-line">
                 <th class="column-name">電話番号</th>
                 <td class="table-cell">
-                    <input class="read-input" name="tel" type="tel" value="{{ $entireTel }}" readonly>
+                    <input type="hidden" name="front_tel" value="{{ $contact['front_tel'] }}">
+                    <input type="hidden" name="middle_tel" value="{{ $contact['middle_tel'] }}">
+                    <input type="hidden" name="back_tel" value="{{ $contact['back_tel'] }}">
+                    <input class="read-input" type="text" value="{{ $entireTel }}" readonly>
                 </td>
             </tr>
+                
             <tr class="table-line">
                 <th class="column-name">住所</th>
                 <td class="table-cell">
@@ -51,8 +59,11 @@
             <tr class="table-line">
                 <th class="column-name">お問い合わせの種類</th>
                 <td class="table-cell">
-                    <input class="read-input" name="category_id" type="text" value="{{$contact['category_id']}}" readonly>
-                </td>
+                    <input class="read-input" type="text" 
+               value="{{ !empty($contact['category_id']) ? $categories[(int)$contact['category_id']] : 'お問い合わせの種類を選択してください' }}" 
+               readonly>
+               <input type="hidden" name="category_id" value="{{ $contact['category_id'] }}">
+               </td>
             </tr>
             <tr class="table-line">
                 <th class="column-name">お問い合わせ内容</th>

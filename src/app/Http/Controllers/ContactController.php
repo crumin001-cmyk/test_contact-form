@@ -21,9 +21,9 @@ class ContactController extends Controller
     {
         $contact = $request->all();
 
-        $frontTel = implode(",", $request->only(['front-tel']));
-        $middleTel = implode(",", $request->only(['middle-tel']));
-        $backTel = implode(",", $request->only(['back-tel']));
+        $frontTel = implode(",", $request->only(['front_tel']));
+        $middleTel = implode(",", $request->only(['middle_tel']));
+        $backTel = implode(",", $request->only(['back_tel']));
         $entireTel = $frontTel . $middleTel . $backTel;
 
         $lastName = implode(",", $request->only(['last_name']));
@@ -33,7 +33,7 @@ class ContactController extends Controller
         return view('confirm', ['contact' => $contact, 'entireTel' => $entireTel, 'fullName' => $fullName]);
     }
 
-    public function store(Request $request)
+    public function store(ContactRequest $request)
     {
         if ($request->get('action') === 'modify') {
             return redirect()->route('rewrite')->withInput();
@@ -45,10 +45,12 @@ class ContactController extends Controller
             'last_name',
             'gender',
             'email',
-            'tel',
+            'front_tel',
+            'middle_tel',
+            'back_tel',
             'address',
             'building',
-            'detail',
+            'detail'
         ]);
 
         $genderType = implode(",", $request->only('gender'));
